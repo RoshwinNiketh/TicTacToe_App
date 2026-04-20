@@ -3,34 +3,52 @@
  * * Primary Learning Objective: Develop a console-based Tic-Tac-Toe game 
  * where a human plays against the computer. This application helps strengthen 
  * logical thinking, control flow, and modular programming.
- * @version 1.0
+ * @version 1.1 // Incremented to 1.1 for the new Coin Toss feature
  */
 
+import java.util.Random;
+
 public class TicTacToe {
+    
+    // Game State Variables
+    static int currentPlayer;     
+    static char player1Symbol;
+    static char player2Symbol;
+    static char[][] board = new char[3][3];
+
     public static void main(String[] args) {
-        // 1. 2D Array (Board Representation)
-        // Creating a 3x3 grid using a 2D array of characters
-        char[][] board = new char[3][3];
-
-        // 2. Initialization Logic & 3. Nested Loops
-        // Initializing the board with empty placeholders '-'
-        for (int row = 0; row < 3; row++) {         // Outer loop: iterates through rows
-            for (int col = 0; col < 3; col++) {     // Inner loop: iterates through columns
-                board[row][col] = '-';
-            }
-        }
-
-        // Displaying the board on the console
-        System.out.println("Welcome to Tic-Tac-Toe!");
-        System.out.println("Initial Board:");
+        System.out.println("Welcome to Tic-Tac-Toe!\n");
         
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                // Print each cell with a space for readability
-                System.out.print(board[row][col] + " "); 
-            }
-            // Move to the next line after completing a row
-            System.out.println(); 
+        // Execute Use Case 2: Determine who goes first
+        determineFirstPlayer();
+        
+        // Execute Use Case 1 (Placeholder for where you would call it)
+        // initializeAndPrintBoard(); 
+    }
+
+    /**
+     * Simulates a coin toss to decide who starts and assigns X/O symbols.
+     */
+    public static void determineFirstPlayer() {
+        Random random = new Random();
+        int toss = random.nextInt(2); // Generates 0 or 1
+
+        System.out.println("Flipping the virtual coin...");
+
+        if (toss == 0) {
+            System.out.println("Player 1 won the toss and goes first!");
+            currentPlayer = 1;
+            player1Symbol = 'X';
+            player2Symbol = 'O';
+        } else {
+            System.out.println("Player 2 won the toss and goes first!");
+            currentPlayer = 2;
+            player2Symbol = 'X'; 
+            player1Symbol = 'O';
         }
+
+        System.out.println("Player 1 Symbol: " + player1Symbol);
+        System.out.println("Player 2 Symbol: " + player2Symbol);
+        System.out.println("-----------------------------------");
     }
 }
