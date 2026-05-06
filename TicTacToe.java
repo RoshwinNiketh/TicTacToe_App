@@ -1,71 +1,66 @@
-import java.util.Random;
-
 /**
  * TicTacToe
- * UC7 allows the computer to make a random valid move
- * by reusing slot conversion and validation logic.
+ * UC8 controls the continuous game loop and alternates 
+ * turns until the game ends.
  */
 public class TicTacToe {
 
-    static char[][] board = {
-        {'-', '-', '-'},
-        {'-', '-', '-'},
-        {'-', '-', '-'}
-    };
-    static char computerSymbol = 'O';
+    static boolean isHumanTurn = true;
+    static boolean gameOver = false;
 
     /**
-     * Entry point of the program. Triggers the computer move.
+     * Entry point of the program. Demonstrates the structure
+     * of a continuous game loop.
      */
     public static void main(String[] args) {
-        // We simulate a game where the center is already taken
-        board[1][1] = 'X'; 
         
-        System.out.println("Computer is making a move...");
-        computerMove();
-        
-        // After computerMove finishes, one cell will be updated with 'O'
-    }
+        System.out.println("--- Game Started ---");
 
-    /**
-     * Generates random slot values until a valid move is found,
-     * then places the computer symbol on the board.
-     */
-    static void computerMove() {
-        Random random = new Random();
-        int slot;
-        int row, col;
-        boolean isValid = false;
-
-        // 2. Loop Until Valid
-        // This loop ensures the computer doesn't overwrite an existing move.
-        do {
-            // 1. Random Generation: Generate slot between 1 and 9
-            slot = random.nextInt(9) + 1; 
-
-            // Logic Reuse: Use the math from UC4
-            row = (slot - 1) / 3;
-            col = (slot - 1) % 3;
-
-            // Logic Reuse: Use the validation from UC5
-            // (Assume isValidMove is defined in the class as in UC5)
-            if (isValidMove(row, col)) {
-                isValid = true;
+        // 1. While Loop: Continues as long as the gameOver flag is false
+        while (!gameOver) {
+            
+            // 2. Turn Switching Logic
+            if (isHumanTurn) {
+                System.out.println("\nYour Turn!");
+                // (In a full app, you'd call getUserInput, convert, validate, and place)
+                executeHumanMove(); 
+            } else {
+                System.out.println("\nComputer's Turn!");
+                // (In a full app, you'd call computerMove)
+                executeComputerMove();
             }
-        } while (!isValid);
 
-        // Logic Reuse: Once valid, place the symbol using UC6 logic
-        placeMove(row, col, computerSymbol);
-        System.out.println("Computer placed '" + computerSymbol + "' in slot " + slot);
+            // 3. Check for Win or Draw (Stop loop requirement)
+            // After every move, check if the game state should change
+            if (checkForWin() || checkForDraw()) {
+                gameOver = true; // Setting the Game State Flag to true ends the loop
+                System.out.println("Game Over!");
+            } else {
+                // Alternate turns if the game is still active
+                isHumanTurn = !isHumanTurn; 
+            }
+        }
     }
 
-    // --- Helper methods from previous Use Cases ---
-    
-    static boolean isValidMove(int row, int col) {
-        return board[row][col] == '-';
+    // --- Placeholders for Game Logic ---
+
+    static void executeHumanMove() {
+        // Logic from UC3, UC4, UC5, UC6 goes here
+        System.out.println("[Human placed a symbol]");
     }
 
-    static void placeMove(int row, int col, char symbol) {
-        board[row][col] = symbol;
+    static void executeComputerMove() {
+        // Logic from UC7 goes here
+        System.out.println("[Computer placed a symbol]");
+    }
+
+    static boolean checkForWin() {
+        // Logic to check rows, columns, and diagonals
+        return false; 
+    }
+
+    static boolean checkForDraw() {
+        // Logic to check if the board is full with no winner
+        return false;
     }
 }
