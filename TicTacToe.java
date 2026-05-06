@@ -1,66 +1,51 @@
 /**
  * TicTacToe
- * UC8 controls the continuous game loop and alternates 
- * turns until the game ends.
+ * UC9 checks whether a player has won by examining
+ * rows, columns, and diagonals.
  */
 public class TicTacToe {
 
-    static boolean isHumanTurn = true;
-    static boolean gameOver = false;
+    static char[][] board = new char[3][3];
+
+    public static void main(String[] args) {
+        // Manually setting a winning row for testing
+        board[0][0] = 'X';
+        board[0][1] = 'X';
+        board[0][2] = 'X';
+
+        // Entry point tests the win-check logic
+        System.out.println("Has 'X' won? " + hasWon('X')); // Should print true
+    }
 
     /**
-     * Entry point of the program. Demonstrates the structure
-     * of a continuous game loop.
+     * Checks all possible winning patterns for the given symbol.
+     * Input: Player symbol
+     * Output: true if win detected.
      */
-    public static void main(String[] args) {
-        
-        System.out.println("--- Game Started ---");
-
-        // 1. While Loop: Continues as long as the gameOver flag is false
-        while (!gameOver) {
-            
-            // 2. Turn Switching Logic
-            if (isHumanTurn) {
-                System.out.println("\nYour Turn!");
-                // (In a full app, you'd call getUserInput, convert, validate, and place)
-                executeHumanMove(); 
-            } else {
-                System.out.println("\nComputer's Turn!");
-                // (In a full app, you'd call computerMove)
-                executeComputerMove();
+    static boolean hasWon(char symbol) {
+        // 1. Loop-Based Checks for Rows and Columns
+        for (int i = 0; i < 3; i++) {
+            // Check Rows: Are all three cells in row 'i' the same symbol?
+            if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) {
+                return true;
             }
-
-            // 3. Check for Win or Draw (Stop loop requirement)
-            // After every move, check if the game state should change
-            if (checkForWin() || checkForDraw()) {
-                gameOver = true; // Setting the Game State Flag to true ends the loop
-                System.out.println("Game Over!");
-            } else {
-                // Alternate turns if the game is still active
-                isHumanTurn = !isHumanTurn; 
+            // Check Columns: Are all three cells in column 'i' the same symbol?
+            if (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol) {
+                return true;
             }
         }
-    }
 
-    // --- Placeholders for Game Logic ---
+        // 2. Logical Conditions for Diagonals
+        // Left-to-Right Diagonal: (0,0), (1,1), (2,2)
+        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) {
+            return true;
+        }
+        // Right-to-Left Diagonal: (0,2), (1,1), (2,0)
+        if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) {
+            return true;
+        }
 
-    static void executeHumanMove() {
-        // Logic from UC3, UC4, UC5, UC6 goes here
-        System.out.println("[Human placed a symbol]");
-    }
-
-    static void executeComputerMove() {
-        // Logic from UC7 goes here
-        System.out.println("[Computer placed a symbol]");
-    }
-
-    static boolean checkForWin() {
-        // Logic to check rows, columns, and diagonals
-        return false; 
-    }
-
-    static boolean checkForDraw() {
-        // Logic to check if the board is full with no winner
+        // No winning pattern matched
         return false;
     }
 }
