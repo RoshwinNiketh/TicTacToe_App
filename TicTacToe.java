@@ -1,36 +1,71 @@
+import java.util.Random;
+
 /**
  * TicTacToe
- * UC6 places a player's symbol on the board at the given position.
- * This use case focuses on updating game state.
+ * UC7 allows the computer to make a random valid move
+ * by reusing slot conversion and validation logic.
  */
 public class TicTacToe {
 
-    static char[][] board = new char[3][3];
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
+    static char computerSymbol = 'O';
 
     /**
-     * Entry point of the program. Places a sample move
-     * and prints the updated cell value.
+     * Entry point of the program. Triggers the computer move.
      */
     public static void main(String[] args) {
-        // Assume the board was initialized with '-' in an earlier step
-        board[0][0] = '-'; 
-
-        // Placing a sample move
-        placeMove(0, 0, 'X');
+        // We simulate a game where the center is already taken
+        board[1][1] = 'X'; 
         
-        // Verification: This should now print 'X'
-        System.out.println("Value at (0,0): " + board[0][0]);
+        System.out.println("Computer is making a move...");
+        computerMove();
+        
+        // After computerMove finishes, one cell will be updated with 'O'
     }
 
     /**
-     * Updates the board by placing the given symbol at
-     * the specified row and column.
-     * Input: Row, Column, Symbol
-     * Hint: Assume the move is already validated.
+     * Generates random slot values until a valid move is found,
+     * then places the computer symbol on the board.
      */
+    static void computerMove() {
+        Random random = new Random();
+        int slot;
+        int row, col;
+        boolean isValid = false;
+
+        // 2. Loop Until Valid
+        // This loop ensures the computer doesn't overwrite an existing move.
+        do {
+            // 1. Random Generation: Generate slot between 1 and 9
+            slot = random.nextInt(9) + 1; 
+
+            // Logic Reuse: Use the math from UC4
+            row = (slot - 1) / 3;
+            col = (slot - 1) % 3;
+
+            // Logic Reuse: Use the validation from UC5
+            // (Assume isValidMove is defined in the class as in UC5)
+            if (isValidMove(row, col)) {
+                isValid = true;
+            }
+        } while (!isValid);
+
+        // Logic Reuse: Once valid, place the symbol using UC6 logic
+        placeMove(row, col, computerSymbol);
+        System.out.println("Computer placed '" + computerSymbol + "' in slot " + slot);
+    }
+
+    // --- Helper methods from previous Use Cases ---
+    
+    static boolean isValidMove(int row, int col) {
+        return board[row][col] == '-';
+    }
+
     static void placeMove(int row, int col, char symbol) {
-        // Array Indexing: Access the specific row and column
-        // State Update: Assign the player's symbol to that location
         board[row][col] = symbol;
     }
 }
