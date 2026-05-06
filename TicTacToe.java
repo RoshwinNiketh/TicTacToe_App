@@ -1,51 +1,38 @@
 /**
  * TicTacToe
- * UC9 checks whether a player has won by examining
- * rows, columns, and diagonals.
+ * UC10 checks whether the game has ended in a draw
+ * by ensuring no empty cells remain on the board.
  */
 public class TicTacToe {
 
     static char[][] board = new char[3][3];
 
+    /**
+     * Entry point of the program. Tests draw detection logic.
+     */
     public static void main(String[] args) {
-        // Manually setting a winning row for testing
-        board[0][0] = 'X';
-        board[0][1] = 'X';
-        board[0][2] = 'X';
-
-        // Entry point tests the win-check logic
-        System.out.println("Has 'X' won? " + hasWon('X')); // Should print true
+        // Example test case: If the board was initialized with '-', 
+        // this will print false.
+        System.out.println(isDraw());
     }
 
     /**
-     * Checks all possible winning patterns for the given symbol.
-     * Input: Player symbol
-     * Output: true if win detected.
+     * Traverses the board to check for any remaining empty cells.
+     * Output: true if draw, false otherwise.
      */
-    static boolean hasWon(char symbol) {
-        // 1. Loop-Based Checks for Rows and Columns
-        for (int i = 0; i < 3; i++) {
-            // Check Rows: Are all three cells in row 'i' the same symbol?
-            if (board[i][0] == symbol && board[i][1] == symbol && board[i][2] == symbol) {
-                return true;
+    static boolean isDraw() {
+        // Loop Traversal: Use nested loops to visit every cell
+        for (int r = 0; r < 3; r++) {
+            for (int c = 0; c < 3; c++) {
+                // Counting Logic: If any cell contains the placeholder '-', 
+                // the board is not full yet.
+                if (board[r][c] == '-') {
+                    return false; // Not a draw
+                }
             }
-            // Check Columns: Are all three cells in column 'i' the same symbol?
-            if (board[0][i] == symbol && board[1][i] == symbol && board[2][i] == symbol) {
-                return true;
-            }
         }
-
-        // 2. Logical Conditions for Diagonals
-        // Left-to-Right Diagonal: (0,0), (1,1), (2,2)
-        if (board[0][0] == symbol && board[1][1] == symbol && board[2][2] == symbol) {
-            return true;
-        }
-        // Right-to-Left Diagonal: (0,2), (1,1), (2,0)
-        if (board[0][2] == symbol && board[1][1] == symbol && board[2][0] == symbol) {
-            return true;
-        }
-
-        // No winning pattern matched
-        return false;
+        // Boolean Flags: If the loops finish without returning false, 
+        // it means no '-' were found.
+        return true; // It is a draw
     }
 }
