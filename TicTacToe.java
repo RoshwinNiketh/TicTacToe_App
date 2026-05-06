@@ -1,68 +1,57 @@
 /**
- * Tic-Tac-Toe Console Application
- * Primary Learning Objective: Develop a console-based Tic-Tac-Toe game 
- * where a human plays against the computer. This application helps strengthen 
- * logical thinking, control flow, and modular programming.
- * @version 1.3 // Incremented for Index Conversion feature
+ * TicTacToe
+ * UC5 validates whether a move is inside the board boundaries
+ * and whether the selected cell is empty.
  */
-
-import java.util.Random;
-import java.util.Scanner;
-
 public class TicTacToe {
-    
-    // Game State Variables
-    static int currentPlayer;     
-    static char player1Symbol;
-    static char player2Symbol;
-    static char[][] board = new char[3][3];
-    static Scanner scanner = new Scanner(System.in);
 
+    // Simulating a fresh board
+    static char[][] board = {
+        {'-', '-', '-'},
+        {'-', '-', '-'},
+        {'-', '-', '-'}
+    };
+
+    /**
+     * Entry point of the program. Tests the validation logic
+     * using sample row and column values.
+     */
     public static void main(String[] args) {
-        System.out.println("Welcome to Tic-Tac-Toe!\n");
+        // Test 1: A normal valid move in the center
+        System.out.println("Is move (1, 1) valid? " + isValidMove(1, 1)); // Expected: true
         
-        determineFirstPlayer();
+        // Test 2: Out of bounds move
+        System.out.println("Is move (3, 0) valid? " + isValidMove(3, 0)); // Expected: false
         
-        int chosenSlot = getUserInput();
+        // Let's manually occupy a cell to test the "empty" check
+        board[0][0] = 'X';
         
-        // Execute Use Case 4: Convert slot to indices
-        int[] indices = convertSlotToIndices(chosenSlot);
-        int row = indices[0];
-        int col = indices[1];
-        
-        System.out.println("Slot " + chosenSlot + " maps to -> Row: " + row + ", Column: " + col);
+        // Test 3: Moving to an occupied cell
+        System.out.println("Is move (0, 0) valid? " + isValidMove(0, 0)); // Expected: false
     }
 
     /**
-     * Method Creation & Mathematical Mapping
-     * Converts a 1-9 slot number into a 2D array row and column.
-     * Returns an array where index 0 is the row and index 1 is the column.
+     * Checks if the given row and column are within bounds
+     * and if the target cell is empty.
+     * Input: Row, Column
+     * Output: true if valid, false otherwise.
      */
-    public static int[] convertSlotToIndices(int slot) {
-        // Zero-based Indexing: Subtract 1 from the slot first
-        int zeroIndexedSlot = slot - 1;
+    static boolean isValidMove(int row, int col) {
         
-        // Division calculates the row
-        int row = zeroIndexedSlot / 3;
+        // 1. Boundary Checking & Defensive Programming
+        // We must ensure the row and col are between 0 and 2. 
+        // If they are less than 0 OR greater than 2, the move is invalid.
+        if (row < 0 || row > 2 || col < 0 || col > 2) {
+            return false; 
+        }
         
-        // Modulo calculates the column
-        int col = zeroIndexedSlot % 3;
-        
-        return new int[]{row, col};
-    }
-
-    // ... (getUserInput and determineFirstPlayer methods remain exactly the same)
-    public static int getUserInput() {
-        System.out.print("Enter a slot number (1-9): ");
-        return scanner.nextInt();
-    }
-
-    public static void determineFirstPlayer() {
-        Random random = new Random();
-        if (random.nextInt(2) == 0) {
-            currentPlayer = 1; player1Symbol = 'X'; player2Symbol = 'O';
+        // 2. Conditional Logic (Cell is Empty)
+        // If we reach this line, we know the row and col are safe to use.
+        // Now we check if the cell contains the empty placeholder '-'.
+        if (board[row][col] == '-') {
+            return true;  // The move is within bounds and the cell is empty
         } else {
-            currentPlayer = 2; player2Symbol = 'X'; player1Symbol = 'O';
+            return false; // The cell is already taken by an 'X' or 'O'
         }
     }
 }
